@@ -16,22 +16,45 @@ We haven't done these things but maybe should:
 - Make a draft PR for just these changes
 - Manually [make and test a dev release bundle](https://github.com/temperlang/temper-prepublic/actions/workflows/release-dev.yml) for the branch
 - Verify that the tests pass
+- To be very thorough, you can look at the logs to ensure the commit ID matches your expectations
 
 ## Provide easy access temper-core and build std
 
-- Download [the release](https://github.com/temperlang/temper-prepublic/releases) and unpack it somewhere
+- Download [the release](https://github.com/temperlang/temper-prepublic/releases) you just built and unpack it somewhere
 - Use that temper for later steps
 - Create an empty temper project or go to an existing one
 - Remove any temper.out/ dir
 - Run `...path-to-fresh-release.../temper version` to ensure you get the same version as you downloaded
 - Run `...path-to-fresh-release.../temper build`
 - Go into the new "temper.out/"
+- Verify that the version number is on both temper-core and std, such as in the js package.json files
 
 ## Configure keys for repos
 
 TODO Link to instructions for each of these.
 
-- C#: NuGet
+- C\#: NuGet
 - Java: Maven Central
 - JS: NPM
+- Lua: Maybe LuaRocks?
 - Python: PyPI
+
+## Publish built libraries
+
+For each backend, run publish steps for both libraries, and probably in this order, since `std` depends on core:
+
+- temper-core
+- std
+
+### C\#
+
+We haven't yet published to NuGet. We need to update these instructions once we've done that.
+
+### Java
+
+The first step stages your build, and the second actually publishes it. If you are working from clean output, perhaps the `clean` part is overmuch, but it also shouldn't hurt anything.
+
+```
+mvn clean deploy
+env MAVEN_OPTS="--add-opens=java.base/java.util=ALL-UNNAMED" mvn nexus-staging:release
+```
