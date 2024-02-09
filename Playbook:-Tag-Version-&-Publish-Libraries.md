@@ -2,6 +2,14 @@
 
 Steps here are currently manual. We want to automate a lot of this. Ideally, we set the new version number somewhere then "push a button", and it automatically gets placed in support libraries, git, and anywhere else.
 
+## TLDR
+
+- Update core & std library version numbers
+- Build any temper library to get core & std in temper.out/
+- Publish to Maven Central, NPM, & PyPI
+- Merge to main and tag the commit
+- Build from main using CI and share new binaries
+
 ## Future steps?
 
 We haven't done these things but maybe should:
