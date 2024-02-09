@@ -1,6 +1,6 @@
-## v0.1.0
+## v0.1.0 - 2024/02/08
 
-Reporting major changes since v0.0.7-dev+104 from 2024/01/19.
+Major changes since v0.0.7-dev+104 from 2024/01/19.
 
 - Add `temper license` to see Temper EULA
 - Support `temper repl -b java` and `temper repl -b py`
