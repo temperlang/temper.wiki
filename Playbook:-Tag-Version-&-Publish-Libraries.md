@@ -28,7 +28,7 @@ We haven't done these things but maybe should:
 
 ## Provide easy access temper-core and build std
 
-- Download [the release](https://github.com/temperlang/temper-prepublic/releases) you just built and unpack it somewhere
+- Download [the release](https://github.com/temperlang/temper-prepublic/releases/tag/dev) you just built and unpack it somewhere
 - Use that temper for later steps
 - Create an empty temper project or go to an existing one
 - Remove any temper.out/ dir
@@ -125,3 +125,11 @@ git push --tags
 
 The `push --tags` might complain about pushing the `dev` tag, since that tends to move around using the release-dev action, but your new version tag ought to be pushed properly anyway.
 
+## Build and share new binaries
+
+- [Build bundles](https://github.com/temperlang/temper-prepublic/actions/workflows/release-dev.yml) from `main` again
+- These ought to be marked with your new version number tag
+- I tried building specifically from that tag, but it didn't pick it up for some reason
+- Upload [binaries](https://github.com/temperlang/temper-prepublic/releases/tag/dev) to our [shared Google Drive folder](https://drive.google.com/drive/folders/1sIzTbCWnVD4MyyPjuAkXUJYItfSrsRSu)
+- Build a short list of release notes, and notify in our Discord server
+- TODO Sooner than later, where should we store release notes for better reference?
