@@ -58,3 +58,21 @@ The first step stages your build, and the second actually publishes it. If you a
 mvn clean deploy
 env MAVEN_OPTS="--add-opens=java.base/java.util=ALL-UNNAMED" mvn nexus-staging:release
 ```
+
+The `deploy` step typically takes over a minute for me, and the `release` step takes about 20 seconds, but it's not necessarily actually visible at these links until sometime later.
+
+- https://central.sonatype.com/artifact/dev.temperlang/temper-core
+- https://central.sonatype.com/artifact/dev.temperlang/temper-std
+
+### JS
+
+The dry run isn't strictly needed, but you can run it first if you want.
+
+```
+npm publish --dry-run
+npm publish
+```
+
+### Python
+
+I'm unsure if the `poetry build` step is needed, but 
