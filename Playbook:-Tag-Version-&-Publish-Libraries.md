@@ -100,3 +100,28 @@ Published versions are typically visible immediately after publish.
 
 - https://pypi.org/project/temper-core/
 - https://pypi.org/project/temper-std/
+
+## Tag the commit
+
+- Merge the PR to main
+- Pull, tag, and push tags
+
+Some useful commands to review after you've merged to `main`.
+
+```
+git switch main
+git pull
+git log
+git status
+```
+
+And some useful commands to tag and push tags, using the actual version number instead of the `#` chars here.
+
+```
+# Notice the `v` here after the `-a`. That's expected for us.
+git tag -a v#.#.# -m "Version #.#.#"
+git push --tags
+```
+
+The `push --tags` might complain about pushing the `dev` tag, since that tends to move around using the release-dev action, but your new version tag ought to be pushed properly anyway.
+
