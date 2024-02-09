@@ -59,7 +59,7 @@ mvn clean deploy
 env MAVEN_OPTS="--add-opens=java.base/java.util=ALL-UNNAMED" mvn nexus-staging:release
 ```
 
-The `deploy` step typically takes over a minute for me, and the `release` step takes about 20 seconds, but it's not necessarily actually visible at these links until sometime later.
+The `deploy` step typically takes over a minute for me, and the `release` step takes about 20 seconds, but it's not necessarily actually visible at these links until sometime later, perhaps several minutes.
 
 - https://central.sonatype.com/artifact/dev.temperlang/temper-core
 - https://central.sonatype.com/artifact/dev.temperlang/temper-std
@@ -73,6 +73,22 @@ npm publish --dry-run
 npm publish
 ```
 
+Published versions are typically visible immediately after publish.
+
+- https://www.npmjs.com/package/@temperlang/core
+- https://www.npmjs.com/package/@temperlang/std
+
 ### Python
 
-I'm unsure if the `poetry build` step is needed, but 
+I'm unsure if the `poetry build` step is needed, but you can review the result in the "dist/" dir after that if you want, and I've done it myself as a first step in recent publications. If we verify it's unneeded, we can remove it here. And again, the dry run is optional.
+
+```
+poetry build
+poetry publish --dry-run # Did mine upload anyway???
+poetry publish
+```
+
+Published versions are typically visible immediately after publish.
+
+- https://pypi.org/project/temper-core/
+- https://pypi.org/project/temper-std/
