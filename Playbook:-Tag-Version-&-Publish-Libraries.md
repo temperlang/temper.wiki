@@ -10,12 +10,6 @@ Steps here are currently manual. We want to automate a lot of this. Ideally, we 
 - Merge to main and tag the commit
 - Build from main using CI and share new binaries
 
-## Future steps?
-
-We haven't done these things but maybe should:
-
-- Update or create a change log file for the release
-
 ## Update library versions
 
 - Update the version number for temper-core for each relevant backend
@@ -131,5 +125,4 @@ The `push --tags` might complain about pushing the `dev` tag, since that tends t
 - These ought to be marked with your new version number tag
 - I tried building specifically from that tag, but it didn't pick it up for some reason
 - Upload [binaries](https://github.com/temperlang/temper-prepublic/releases/tag/dev) to our [shared Google Drive folder](https://drive.google.com/drive/folders/1sIzTbCWnVD4MyyPjuAkXUJYItfSrsRSu)
-- Build a short list of release notes, and notify in our Discord server
-- TODO Sooner than later, where should we store release notes for better reference?
+- Build a short list of release notes, add them [here in the wiki](https://github.com/temperlang/temper/wiki/Release-Notes), and notify in our Discord server
