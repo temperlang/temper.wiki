@@ -2,7 +2,7 @@
 
 To simplify construction (which assists some backends more than others), we want constructors to be simple and then use factory methods to do fancier logic.
 
-## Earlier discussion by Mike
+## Earlier discussion by Mike (December 2024)
 
 To get rid of constructors as a member type, I'd like to hash out how constructor-less Temper would translate.
 
