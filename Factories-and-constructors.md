@@ -1,8 +1,20 @@
 # Factories and constructors
 
-To simplify construction (which assists some backends more than others), we want constructors to be simple and then use factory methods to do fancier logic.
+To simplify construction, we want constructors to be simple and then use factory methods to do fancier logic. This assists some backends more than others. For example in Rust, to allow using `this` before all properties are set, I think we'd need to layer some properties in `Option`, which would be unpleasant. And using `this` before everything is set still has awkward semantics in other languages, too.
+
+TODO How does this topic relate to avoiding reference cycles?
 
 TODO We might should write up translations from examples here into target languages.
+
+## Tom's current recommendation
+
+- Allow only one public or private constructor (syntax?)
+- Private constructor implied by no head constructor?
+- Prohibit using `this` except for reading/writing backing properties until all properties are set
+- Some of Mike's discussion and example code below relates to the `this` prohibition
+- Don't worry about special factories (although static methods accessing private constructor would already be allowed)
+
+I just don't feel a need for new special fanciness, and I'm unsure at the moment about how to translate the special constructor things well to other languages. But maybe I'm just being slow on that.
 
 ## Earlier discussion by Mike (December 2024)
 
