@@ -11,8 +11,9 @@ TODO We might should write up translations from examples here into target langua
 - Allow only one public or private constructor (syntax?)
 - Private constructor implied by no head constructor?
 - Prohibit using `this` except for reading/writing backing properties until all properties are set
+- Prohibit writing any property more than once until all have been set
 - Some of Mike's discussion and example code below relates to the `this` prohibition
-- Don't worry about special factories (although static methods accessing private constructor would already be allowed)
+- Don't worry about special factories (although static methods accessing private constructor would already be allowed, and special manual helper types with their own constructors could be made as wanted if people don't like just using positional args on static methods)
 
 I just don't feel a need for new special fanciness, and I'm unsure at the moment about how to translate the special constructor things well to other languages. But maybe I'm just being slow on that.
 
