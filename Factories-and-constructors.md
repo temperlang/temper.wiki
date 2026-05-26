@@ -2,6 +2,15 @@
 
 To simplify construction, we want constructors to be simple and then use factory methods to do fancier logic. This assists some backends more than others. For example in Rust, to allow using `this` before all properties are set, I think we'd need to layer some properties in `Option`, which would be unpleasant. And using `this` before everything is set still has awkward semantics in other languages, too.
 
+Here's an example dynamic interpreter problem that maybe should be statically checked, for example:
+
+```ts
+$ class Hi(private a: Int) { public b: Int = inc(a); public inc(i: Int): Int { b + i } }
+interactive#2: Hi__0
+$ new Hi(1).b
+interactive#3: fail
+```
+
 TODO How does this topic relate to avoiding reference cycles?
 
 TODO We might should write up translations from examples here into target languages.
